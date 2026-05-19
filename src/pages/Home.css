@@ -1,0 +1,243 @@
+.hero {
+  padding: 3rem 0 4rem;
+  min-height: 85vh;
+  display: flex;
+  align-items: center;
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.hero-eyebrow {
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6vw, 3.75rem);
+  line-height: 1.2;
+  margin-bottom: 1.25rem;
+}
+
+.hero-title span {
+  display: block;
+}
+
+.hero-title-accent {
+  background: linear-gradient(
+    90deg,
+    #ff6b9d,
+    #c44dff,
+    #4d9fff,
+    #4dffb8,
+    #ffd700
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradient-shift 4s ease infinite;
+}
+
+.hero-desc {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  max-width: 480px;
+  margin-bottom: 2rem;
+  line-height: 1.8;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 2.5rem;
+}
+
+.hero-stats strong {
+  display: block;
+  font-size: 1.5rem;
+  background: linear-gradient(135deg, #ffd700, #ff6b9d);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-stats span {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.hero-visual {
+  position: relative;
+  height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+
+.ring-1 {
+  width: 280px;
+  height: 280px;
+  background-image:
+    linear-gradient(var(--bg-deep), var(--bg-deep)),
+    linear-gradient(135deg, #ff6b9d, #c44dff, #4d9fff);
+  animation: spin-slow 15s linear infinite reverse;
+}
+
+.ring-2 {
+  width: 220px;
+  height: 220px;
+  background-image:
+    linear-gradient(var(--bg-deep), var(--bg-deep)),
+    linear-gradient(135deg, #4dffb8, #ffd700, #ff6347);
+  animation: spin-slow 12s linear infinite;
+}
+
+.ring-3 {
+  width: 160px;
+  height: 160px;
+  background-image:
+    linear-gradient(var(--bg-deep), var(--bg-deep)),
+    linear-gradient(135deg, #c44dff, #ff6b9d);
+  animation: spin-slow 8s linear infinite reverse;
+}
+
+.hero-beads {
+  font-size: 5rem;
+  z-index: 2;
+  animation: bead-shimmer 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 40px rgba(196, 77, 255, 0.6));
+}
+
+.hero-mantra {
+  position: absolute;
+  bottom: 0;
+  font-size: 0.9rem;
+  letter-spacing: 0.35em;
+  color: var(--text-muted);
+  opacity: 0.8;
+}
+
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 4rem;
+}
+
+.pillar {
+  padding: 1.75rem;
+  text-align: center;
+}
+
+.pillar-icon {
+  display: block;
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+  background: linear-gradient(135deg, #ffd700, #c44dff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.pillar h3 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  margin-bottom: 0.5rem;
+}
+
+.pillar p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.page-section {
+  margin-bottom: 4rem;
+}
+
+.section-cta {
+  text-align: center;
+  margin-top: 2.5rem;
+}
+
+.banner {
+  position: relative;
+  padding: 3rem;
+  margin-bottom: 2rem;
+  overflow: hidden;
+  text-align: center;
+}
+
+.banner-content {
+  position: relative;
+  z-index: 1;
+}
+
+.banner h2 {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.banner p {
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.banner-glow {
+  position: absolute;
+  inset: -50%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(196, 77, 255, 0.25),
+    transparent 60%
+  );
+  animation: aurora-drift 10s ease infinite;
+}
+
+@media (max-width: 900px) {
+  .hero-inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero-desc {
+    margin-inline: auto;
+  }
+
+  .hero-actions,
+  .hero-stats {
+    justify-content: center;
+  }
+
+  .hero-visual {
+    height: 280px;
+  }
+
+  .pillars {
+    grid-template-columns: 1fr;
+  }
+}

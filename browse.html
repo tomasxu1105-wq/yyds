@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DIGIBOY | Oriental Wisdom Smart Wear · 智慧手串佛珠</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet" />
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--bg-deep:#0a0612;--bg-card:rgba(20,12,35,.75);--text:#f5f0ff;--text-muted:#b8a8d4;--gold:#e8c547;--border-glow:rgba(200,120,255,.35);--font-serif:"Noto Serif SC",serif;--font-display:"ZCOOL XiaoWei","Noto Serif SC",serif;--radius:16px;--radius-sm:10px}
+    body{font-family:var(--font-serif);background:var(--bg-deep);color:var(--text);min-height:100vh;line-height:1.6;overflow-x:hidden}
+    a{color:inherit;text-decoration:none} button{font-family:inherit;cursor:pointer;border:none;background:none}
+    .aurora-bg{position:fixed;inset:0;z-index:-2;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#1a0a2e 0%,#0a0612 60%)}
+    .aurora-bg::before,.aurora-bg::after{content:"";position:absolute;width:150%;height:150%;top:-25%;left:-25%;opacity:.5;animation:aurora-drift 18s ease-in-out infinite alternate}
+    .aurora-bg::before{background:radial-gradient(ellipse 40% 30% at 20% 40%,rgba(255,107,157,.35),transparent),radial-gradient(ellipse 35% 25% at 70% 30%,rgba(77,159,255,.3),transparent),radial-gradient(ellipse 30% 35% at 50% 70%,rgba(196,77,255,.25),transparent)}
+    .aurora-bg::after{background:radial-gradient(ellipse 35% 30% at 80% 60%,rgba(77,255,184,.2),transparent),radial-gradient(ellipse 40% 25% at 30% 80%,rgba(255,200,87,.2),transparent);animation-duration:22s;animation-direction:alternate-reverse}
+    @keyframes aurora-drift{0%{transform:translate(0,0)}100%{transform:translate(5%,3%) rotate(3deg)}}
+    .orbs{position:fixed;inset:0;z-index:-1;pointer-events:none}.orb{position:absolute;border-radius:50%;filter:blur(60px);animation:float-orb 12s ease-in-out infinite}
+    .orb-1{width:320px;height:320px;background:linear-gradient(135deg,#ff6b9d44,#c44dff44);top:10%;left:5%}
+    .orb-2{width:280px;height:280px;background:linear-gradient(135deg,#4d9fff44,#4dffb844);top:50%;right:0;animation-delay:-4s}
+    .orb-3{width:240px;height:240px;background:linear-gradient(135deg,#ffd70033,#ff634733);bottom:15%;left:30%;animation-delay:-8s}
+    @keyframes float-orb{0%,100%{transform:translate(0,0)}50%{transform:translate(20px,-30px) scale(1.08)}}
+    @keyframes gradient-shift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+    @keyframes spin-slow{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+    @keyframes bead-shimmer{0%,100%{transform:scale(1)}50%{transform:scale(1.05);filter:drop-shadow(0 12px 32px rgba(255,255,255,.25))}}
+    .container{width:min(1200px,92vw);margin-inline:auto}
+    .header{position:sticky;top:0;z-index:100;backdrop-filter:blur(16px);background:rgba(10,6,18,.72);border-bottom:1px solid rgba(200,120,255,.15)}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;height:72px;gap:1.5rem}
+    .logo{display:flex;align-items:center;gap:.65rem}
+    .logo-symbol{font-size:1.75rem;animation:spin-slow 20s linear infinite}
+    .logo-name{font-family:var(--font-display);font-size:1.25rem;background:linear-gradient(90deg,#ffd700,#ff6b9d,#c44dff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+    .logo-tag{font-size:.65rem;color:var(--text-muted);letter-spacing:.12em}
+    .nav{display:flex;gap:.25rem}.nav-link{padding:.5rem 1rem;border-radius:999px;font-size:.9rem;color:var(--text-muted)}
+    .nav-link:hover,.nav-link.active{color:var(--text);background:rgba(196,77,255,.15)}
+    .cart-btn{position:relative;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.06);border:1px solid var(--border-glow);color:var(--text)}
+    .cart-badge{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 5px;font-size:.7rem;font-weight:700;line-height:18px;text-align:center;border-radius:999px;background:linear-gradient(135deg,#ff6b9d,#c44dff);color:#fff}
+    .page{padding:2rem 0 4rem;min-height:calc(100vh - 72px)}
+    .section-title{font-family:var(--font-display);font-size:clamp(1.75rem,4vw,2.25rem);text-align:center;margin-bottom:.5rem;background:linear-gradient(90deg,#ffd700,#ff6b9d,#c44dff,#4d9fff);background-size:200% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:gradient-shift 5s ease infinite}
+    .section-subtitle{text-align:center;color:var(--text-muted);margin-bottom:2.5rem;font-size:.95rem}
+    .iridescent-card{position:relative;background:var(--bg-card);backdrop-filter:blur(20px);border-radius:var(--radius);overflow:hidden;border:1px solid transparent;background-clip:padding-box}
+    .iridescent-card::before{content:"";position:absolute;inset:0;padding:1px;border-radius:inherit;background:linear-gradient(135deg,#ff6b9d,#c44dff,#4d9fff,#4dffb8,#ffd700,#ff6b9d);background-size:300% 300%;animation:gradient-shift 6s ease infinite;-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.75rem 1.5rem;border-radius:999px;font-size:.95rem;font-weight:600;transition:transform .2s,box-shadow .2s}
+    .btn-primary{background:linear-gradient(135deg,#c44dff,#4d9fff,#4dffb8);background-size:200% 200%;animation:gradient-shift 4s ease infinite;color:#0a0612;box-shadow:0 4px 24px rgba(196,77,255,.4)}
+    .btn-outline{border:1px solid var(--border-glow);color:var(--text);background:rgba(255,255,255,.05)}
+    .btn-gold{background:linear-gradient(135deg,#e8c547,#d4a017);color:#1a0a08}
+    .product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.5rem}
+    .product-card{display:flex;flex-direction:column;transition:transform .3s}.product-card:hover{transform:translateY(-6px)}
+    .product-card-visual{position:relative;height:240px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#1a1028}
+    .product-img{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .4s}
+    .product-card:hover .product-img{transform:scale(1.06)}
+    .product-card-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,6,18,.75) 100%);pointer-events:none}
+    .product-emoji{font-size:4.5rem;z-index:1;animation:bead-shimmer 4s ease-in-out infinite}
+    .smart-tag{position:absolute;top:12px;left:12px;z-index:2;padding:.25rem .65rem;border-radius:999px;font-size:.7rem;font-weight:600;background:linear-gradient(135deg,#4d9fff,#c44dff);color:#fff}
+    .product-card-body{padding:1.15rem 1.25rem 1.25rem;flex:1;display:flex;flex-direction:column;position:relative;z-index:1}
+    .product-category{font-size:.75rem;color:var(--gold);letter-spacing:.08em}
+    .product-name{font-size:1.05rem;font-weight:600;margin:.35rem 0 .25rem}
+    .product-subtitle{font-size:.8rem;color:var(--text-muted);flex:1;margin-bottom:1rem}
+    .product-card-footer{display:flex;align-items:center;justify-content:space-between}
+    .price-current{font-size:1.15rem;font-weight:700;color:#ff9ec4}
+    .price-original{font-size:.8rem;color:var(--text-muted);text-decoration:line-through;margin-left:.5rem}
+    .btn-add{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#c44dff,#4d9fff);color:#fff;font-size:1.25rem;font-weight:600}
+    .btn-add:disabled{opacity:.4;cursor:not-allowed}
+    .featured-tag,.sold-out{position:absolute;top:12px;right:12px;z-index:2;padding:.25rem .65rem;border-radius:999px;font-size:.7rem;font-weight:600}
+    .featured-tag{background:linear-gradient(135deg,#ffd700,#ff8c00);color:#1a0a08}
+    .sold-out{background:rgba(0,0,0,.6);color:var(--text-muted)}
+    .hero{padding:3rem 0 4rem;min-height:75vh;display:flex;align-items:center}
+    .hero-inner{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+    .hero-eyebrow{font-size:.85rem;letter-spacing:.2em;color:var(--gold);margin-bottom:1rem}
+    .hero-title{font-family:var(--font-display);font-size:clamp(2.5rem,6vw,3.75rem);line-height:1.2;margin-bottom:1.25rem}
+    .hero-title span{display:block}
+    .hero-title-accent{background:linear-gradient(90deg,#ff6b9d,#c44dff,#4d9fff,#4dffb8,#ffd700);background-size:200% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:gradient-shift 4s ease infinite}
+    .hero-desc{color:var(--text-muted);font-size:1.05rem;max-width:480px;margin-bottom:2rem;line-height:1.8}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:1rem;margin-bottom:2.5rem}
+    .hero-stats{display:flex;gap:2.5rem}.hero-stats strong{display:block;font-size:1.5rem;background:linear-gradient(135deg,#ffd700,#ff6b9d);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+    .hero-stats span{font-size:.8rem;color:var(--text-muted)}
+    .hero-visual{position:relative;height:360px;display:flex;align-items:center;justify-content:center}
+    .hero-ring{position:absolute;border-radius:50%;border:2px solid transparent}
+    .ring-1{width:260px;height:260px;border-image:linear-gradient(135deg,#ff6b9d,#c44dff,#4d9fff) 1;animation:spin-slow 15s linear infinite reverse;opacity:.7}
+    .ring-2{width:200px;height:200px;border:2px solid rgba(77,255,184,.5);animation:spin-slow 12s linear infinite}
+    .ring-3{width:140px;height:140px;border:2px solid rgba(196,77,255,.5);animation:spin-slow 8s linear infinite reverse}
+    .hero-beads{font-size:5rem;z-index:2;animation:bead-shimmer 3s ease-in-out infinite}
+    .hero-mantra{position:absolute;bottom:0;font-size:.9rem;letter-spacing:.35em;color:var(--text-muted)}
+    .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-bottom:4rem}
+    .pillar{padding:1.75rem;text-align:center;position:relative;z-index:1}
+    .pillar h3{font-family:var(--font-display);margin:.5rem 0}
+    .pillar p{font-size:.85rem;color:var(--text-muted)}
+    .pillar-icon{font-size:2rem;display:block;margin-bottom:.5rem}
+    .section-cta{text-align:center;margin-top:2.5rem}
+    .banner{position:relative;padding:3rem;margin-bottom:2rem;text-align:center}
+    .banner h2{font-family:var(--font-display);font-size:1.75rem;margin-bottom:.5rem;position:relative;z-index:1}
+    .banner p{color:var(--text-muted);margin-bottom:1.5rem;position:relative;z-index:1}
+    .cat-tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+    .cat-tab{padding:.5rem 1.1rem;border-radius:999px;font-size:.9rem;color:var(--text-muted);border:1px solid transparent}
+    .cat-tab.active{color:#0a0612;background:linear-gradient(135deg,#c44dff,#4d9fff);font-weight:600}
+    .shop-filters{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:1rem}
+    .search-input,.sort-select{padding:.65rem 1rem;border-radius:var(--radius-sm);border:1px solid var(--border-glow);background:rgba(255,255,255,.05);color:var(--text);font-family:inherit}
+    .search-input{flex:1;min-width:180px}
+    .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+    .detail-visual{aspect-ratio:1;display:flex;align-items:center;justify-content:center;min-height:320px;position:relative;z-index:1;overflow:hidden;background:#1a1028}
+    .detail-visual .product-img{object-fit:contain;padding:.5rem}
+    .detail-emoji{font-size:7rem;animation:bead-shimmer 4s ease-in-out infinite}
+    .hero-product-img{max-width:100%;max-height:340px;border-radius:var(--radius);box-shadow:0 20px 60px rgba(196,77,255,.35);position:relative;z-index:2;animation:bead-shimmer 4s ease-in-out infinite}
+    .cart-item-visual img{width:100%;height:100%;object-fit:cover;border-radius:var(--radius-sm)}
+    .detail-info h1{font-family:var(--font-display);font-size:clamp(1.5rem,3vw,2rem)}
+    .price-main{font-size:2rem;font-weight:700;color:#ff9ec4}
+    .detail-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.25rem 0;padding:1rem;background:rgba(255,255,255,.04);border-radius:var(--radius-sm);border:1px solid var(--border-glow)}
+    .detail-meta dt{font-size:.75rem;color:var(--text-muted)}.detail-meta dd{font-weight:600}
+    .detail-desc{color:var(--text-muted);line-height:1.8;margin-bottom:1rem}
+    .detail-features{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem 1rem;margin-bottom:1.5rem;font-size:.85rem;color:#b8e0ff}
+    .qty-control{display:inline-flex;border:1px solid var(--border-glow);border-radius:999px;overflow:hidden;background:rgba(255,255,255,.05)}
+    .qty-control button{width:44px;height:44px;color:var(--text);font-size:1.25rem}
+    .qty-control span{min-width:40px;text-align:center;line-height:44px;font-weight:600}
+    .detail-actions{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin:1rem 0}
+    .cart-layout{display:grid;grid-template-columns:1fr 320px;gap:2rem;align-items:start}
+    .cart-item{display:grid;grid-template-columns:90px 1fr auto;gap:1rem;padding:1.25rem;align-items:center;margin-bottom:1rem}
+    .cart-item-visual{width:90px;height:90px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:2.5rem}
+    .cart-summary{padding:1.75rem;position:sticky;top:88px}
+    .cart-summary dl div{display:flex;justify-content:space-between;margin-bottom:.75rem;font-size:.9rem}
+    .cart-summary dt{color:var(--text-muted)}
+    .cart-total{display:flex;justify-content:space-between;padding:1rem 0;border-top:1px solid var(--border-glow);margin:1rem 0}
+    .cart-total strong{font-size:1.4rem;color:#ff9ec4}
+    .footer{margin-top:3rem;padding:2rem 0;border-top:1px solid rgba(200,120,255,.12);text-align:center;color:var(--text-muted);font-size:.85rem}
+    .toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(80px);background:linear-gradient(135deg,rgba(196,77,255,.95),rgba(77,159,255,.95));padding:.85rem 1.5rem;border-radius:999px;z-index:999;opacity:0;transition:.35s;pointer-events:none}
+    .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+    .breadcrumb{font-size:.85rem;color:var(--text-muted);margin-bottom:1.5rem}
+    .empty{padding:4rem 2rem;text-align:center}
+    .en{display:block;font-size:.78em;color:var(--text-muted);font-style:italic;letter-spacing:.04em;margin-top:.35rem;font-family:Georgia,"Times New Roman",serif}
+    .hero-banner-full .hero-title{font-size:clamp(2rem,5vw,3.2rem)}
+    .hero-tagline{font-size:1rem;color:var(--gold);letter-spacing:.15em;margin-bottom:.75rem}
+    .hero-slogan{font-size:1.05rem;color:#d4c4f0;margin-bottom:1.75rem;line-height:1.7;border-left:3px solid var(--gold);padding-left:1rem}
+    .hero-actions .btn small{display:block;font-size:.7rem;font-weight:400;opacity:.85;margin-top:.15rem}
+    .btn-row{display:flex;flex-wrap:wrap;gap:.75rem}
+    .brand-page{max-width:880px;margin:0 auto}
+    .brand-block{position:relative;padding:2rem 2.25rem;margin-bottom:1.5rem;z-index:1}
+    .brand-block h2{font-family:var(--font-display);font-size:1.35rem;color:var(--gold);margin-bottom:1rem}
+    .brand-block h3{font-size:1rem;color:#ff9ec4;margin:1.25rem 0 .5rem}
+    .brand-block p,.brand-block li{color:var(--text-muted);line-height:1.9;margin-bottom:.75rem;font-size:.95rem}
+    .brand-block ul{padding-left:1.25rem;margin-bottom:.5rem}
+    .vision-quote{text-align:center;padding:2.5rem 1.5rem;margin:2rem 0;font-family:var(--font-display);font-size:clamp(1.1rem,2.5vw,1.4rem);line-height:1.8;background:linear-gradient(135deg,rgba(196,77,255,.12),rgba(77,159,255,.08));border-radius:var(--radius);border:1px solid var(--border-glow)}
+    .vision-quote .en{margin-top:1rem;font-size:.85rem}
+    .lang-divider{text-align:center;color:var(--text-muted);font-size:.8rem;margin:2.5rem 0 1.5rem;letter-spacing:.2em}
+    .partnership-cta{text-align:center;padding:2rem}
+    .partnership-cta a{margin:.35rem}
+    .home-brand-teaser{padding:2.5rem;margin-bottom:3rem;position:relative;z-index:1}
+    .home-brand-teaser p{color:var(--text-muted);line-height:1.85;margin-bottom:1rem;max-width:720px}
+    @media(max-width:900px){.hero-inner,.detail-grid,.cart-layout,.pillars{grid-template-columns:1fr}.hero-inner{text-align:center}.hero-desc,.hero-slogan{margin-inline:auto}.hero-actions,.hero-stats,.btn-row{justify-content:center}.nav{display:none}.hero-slogan{border-left:none;padding-left:0;text-align:center}}
+  </style>
+</head>
+<body>
+  <div class="aurora-bg" aria-hidden></div>
+  <div class="orbs" aria-hidden><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div></div>
+  <header class="header"><div class="container header-inner">
+    <a href="#/" class="logo"><span class="logo-symbol">☸</span><span><span class="logo-name">DIGIBOY</span><br><span class="logo-tag">德聚宝 · 东方智慧出海</span></span></a>
+    <nav class="nav" id="nav"></nav>
+    <a href="#/cart" class="cart-btn" id="cartBtn">🛒<span class="cart-badge" id="cartBadge" hidden>0</span></a>
+  </div></header>
+  <main id="app"></main>
+  <footer class="footer container"><p>DIGIBOY · Oriental Wisdom Smart Wear Global Brand</p><p style="margin-top:.5rem">让东方静定智慧，温柔治愈全世界 · 咨询 13809866930</p><p style="margin-top:.35rem;font-size:.75rem">iHAPPY 我乐 · 深圳德聚宝科技有限公司</p></footer>
+  <div class="toast" id="toast"></div>
+  <script>
+const PRODUCTS=[
+{id:"w1",name:"智慧联网佛珠手串",subtitle:"15颗 · 红玛瑙 · 莲花佛头 · 智能诵经",price:698,originalPrice:898,category:"智慧手串",material:"天然红玛瑙 · 黑曜石佛头 · 智能模组",beads:15,image:"images/smart-wifi-beads.png",gradient:"linear-gradient(135deg,#c41e3a,#8b0000,#ffd700)",emoji:"📿",smart:true,description:"德聚宝科技出品的智慧手串。天然红玛瑙珠粒饱满光亮，黑曜石佛头镌刻金莲，内置智能模组可连接播放诵经祈福音频。戴福气手串，走富贵人生路。",features:["智能诵经祈福","WiFi/蓝牙连接","天然红玛瑙","莲花金饰佛头","附赠锦袋"],inStock:true,featured:true},
+{id:"w2",name:"多宝玛瑙智慧手串",subtitle:"七彩玛瑙 · 一戴静心福慧双全",price:888,originalPrice:1088,category:"智慧手串",material:"天然多彩玛瑙 · 木质莲花佛头",beads:18,image:"images/duobao-agate.png",gradient:"linear-gradient(135deg,#ff6b9d,#4d9fff,#4dffb8,#ffd700)",emoji:"💎",smart:true,description:"会诵经念咒的多宝玛瑙智慧手串。红、黑、蓝、绿、灰、白等多色玛瑙珠交相辉映，木质莲花佛头古朴庄严。一戴静心，增长智慧，福慧双全。",features:["多宝天然玛瑙","内置诵经功能","虹彩珠光","莲花佛头","礼盒可选"],inStock:true,featured:true},
+{id:"w3",name:"智慧手串礼盒套装",subtitle:"尊享礼盒 · 送礼典藏",price:1280,category:"智慧手串",material:"红玛瑙手串 · 高档礼盒包装",beads:15,image:"images/gift-box-set.png",gradient:"linear-gradient(135deg,#c41e3a,#ffd700,#8b4513)",emoji:"🎁",smart:true,description:"iHAPPY 我乐智慧手串礼盒装。红色锦盒烫金「智慧手串」字样，内衬丝绒稳固护珠。多彩玛瑙隔珠点缀，附挂饰流苏，送礼、供奉、自戴皆宜。",features:["高档礼盒包装","多彩玛瑙配珠","诵经智能款","丝绒内衬","适合送礼"],inStock:true,featured:true}
+];
+const CATS=["全部","智慧手串"];
+const fmt=n=>"¥"+n.toLocaleString("zh-CN");
+let cart=JSON.parse(localStorage.getItem("lotus-cart")||"[]");
+function saveCart(){localStorage.setItem("lotus-cart",JSON.stringify(cart));updateBadge()}
+function updateBadge(){const n=cart.reduce((s,i)=>s+i.qty,0);const b=document.getElementById("cartBadge");b.textContent=n;b.hidden=!n}
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2000)}
+function getP(id){return PRODUCTS.find(p=>p.id===id)}
+function visual(p,cls){if(p.image)return`<img src="${p.image}" alt="${p.name}" class="${cls||'product-img'}">`;return`<span class="product-emoji">${p.emoji}</span>`}
+function card(p){return`<article class="product-card iridescent-card"><a href="#/product/${p.id}"><div class="product-card-visual" style="background:${p.gradient}">${visual(p)}${p.smart?'<span class="smart-tag">智能诵经</span>':''}${p.featured&&p.inStock?'<span class="featured-tag">臻选</span>':''}${!p.inStock?'<span class="sold-out">售罄</span>':''}</div><div class="product-card-body"><span class="product-category">${p.category}</span><h3 class="product-name">${p.name}</h3><p class="product-subtitle">${p.subtitle}</p><div class="product-card-footer"><span><span class="price-current">${fmt(p.price)}</span>${p.originalPrice?`<span class="price-original">${fmt(p.originalPrice)}</span>`:''}</span><button class="btn-add" onclick="event.preventDefault();addCart('${p.id}')" ${!p.inStock?'disabled':''}>${p.inStock?'+':'—'}</button></div></div></a></article>`}
+function addCart(id,qty=1){const p=getP(id);if(!p||!p.inStock)return;const x=cart.find(i=>i.id===id);if(x)x.qty+=qty;else cart.push({id,qty});saveCart();toast("已加入购物车 ✓")}
+function navActive(h){const x=location.hash||"#/";return x===`#${h}`||(h==="/"&&(x==="#/"||x==="#"))}
+function nav(){document.getElementById("nav").innerHTML=[["/","首页"],["/shop","产品"],["/about","品牌"],["/partnership","合作"]].map(([h,l])=>`<a href="#${h}" class="nav-link ${navActive(h)?'active':''}">${l}</a>`).join("")}
+function aboutPage(){return`<div class="container page brand-page"><h1 class="section-title">DIGIBOY 品牌介绍</h1><p class="section-subtitle">跨境电商品牌 · 东方智慧出海 · 智慧手串佛珠专属<span class="en" style="margin-top:.5rem">Oriental Wisdom Smart Wear · Global Cross-border Brand</span></p>
+<div class="brand-block iridescent-card"><p style="color:var(--text);font-size:1.05rem;line-height:1.9"><strong>DIGIBOY —— Oriental Wisdom Smart Wear Global Brand</strong></p>
+<p>DIGIBOY（德聚宝科技），是面向全球市场、专注<strong style="color:var(--gold)">东方国学智慧出海</strong>的高端智能穿戴品牌。立足中国深圳科创高地，深耕跨境高端文化消费品赛道，聚焦智慧手串、智慧佛珠核心单品，以中国传统禅意文化为根、以现代空间智能科技为翼，向全球输出正统、纯粹、雅致的东方修身智慧与中式生活美学。</p>
+<p>我们跳出普通饰品、廉价电子品的低价内卷，开辟全球独一无二的「<strong>国学文化 + 智能硬件 + 随身修行</strong>」新品类。以实物 APP 空间智能入口为核心产品逻辑，让传统佛珠不再只是装饰配饰，成为全球现代人随身静心、正念沉淀、修心养志的高端文化智能载体。</p></div>
+<div class="brand-block iridescent-card"><h2>品牌核心 · 向世界输出中国东方智慧</h2>
+<p>焦虑浮躁，是全球化时代所有人的共同难题。千年以来，东方禅学、国学、正念修身智慧，是中国人安顿身心、沉稳心性的顶级生活哲学。</p>
+<p>DIGIBOY 以科技传承文脉，将定心、静心、守志、修身的东方智慧，浓缩于可日常佩戴的智慧手串与佛珠之中。用现代智能体验激活古老东方文化，让中式沉静、从容、内观的生活方式，被全球用户看见、认同、热爱与践行。</p>
+<p>我们坚持原创设计、高端定位、文化壁垒、持续创新，拒绝同质化公模与低价内卷，以中国智造硬实力，打造走向全球的东方智慧轻奢文化品牌。</p></div>
+<div class="brand-block iridescent-card"><h2>产品定位 · 全球高端国风智慧佛珠穿戴</h2>
+<p>DIGIBOY 智慧手串/佛珠，精准服务全球热爱东方禅意、正念冥想、国风美学、轻奢质感、自我修行的精英人群、都市白领、冥想爱好者、中华文化爱好者。</p>
+<p>产品延续正统中式极简禅意审美，兼容全球穿搭风格，无感智能、静默交互、场景百搭，适配冥想静坐、办公商务、日常出行、独处修心等全场景，是可以随身携带的东方智慧、可以随时开启的身心修行。</p>
+<p><strong style="color:#ff9ec4">每一件 DIGIBOY 产品，都是一张中国文化出海、国风科技出海的轻奢名片。</strong></p></div>
+<div class="vision-quote"><p>以科技承载国学，以好物传递东方，<br>打造全球顶级东方智慧智能佛珠品牌，<br>让东方静定智慧，温柔治愈全世界。</p><p class="en">Let Oriental wisdom calm the world.</p></div>
+<p class="lang-divider">— ENGLISH —</p>
+<div class="brand-block iridescent-card"><h2>DIGIBOY – Oriental Wisdom Smart Wear Global Brand</h2>
+<p>DIGIBOY is a premium global brand committed to spreading authentic Eastern wisdom through innovative smart wearable devices.</p>
+<p>We focus exclusively on smart prayer beads and wisdom bracelets, combining traditional Chinese Zen philosophy with modern spatial intelligent technology. Different from ordinary jewelry and low-cost electronic products, we create a brand-new global category: <strong>culture + wisdom + mindfulness + smart technology</strong>.</p>
+<h3>Our Mission</h3>
+<p>Bring ancient Eastern philosophy of calming the mind, self-cultivation and inner peace into modern global life.</p>
+<p>Adhering to original aesthetics and high-end positioning, we refuse vicious price competition. We dedicate ourselves to delivering valuable Chinese-style wisdom and oriental aesthetics to every user around the world.</p>
+<h3>Brand Vision</h3>
+<p><strong>Let Oriental wisdom calm the world.</strong></p></div>
+<div class="partnership-cta"><a href="#/shop" class="btn btn-primary">立即选购 Shop Now</a><a href="#/partnership" class="btn btn-outline">海外代理 Global Partnership</a></div></div>`}
+function partnershipPage(){return`<div class="container page brand-page"><h1 class="section-title">海外代理 · Global Partnership</h1><p class="section-subtitle">诚邀加盟 共享财富<span class="en">Join Us · Share Success Globally</span></p>
+<div class="brand-block iridescent-card"><h2>跨境电商合作</h2>
+<p>DIGIBOY 面向欧美、东南亚、中东等全球市场招募优质跨境分销商、独立站合作伙伴与线下文化渠道。我们提供品牌授权、产品培训、营销素材与智能手串/佛珠核心 SKU 支持。</p>
+<p>依托「国学文化 + 智能硬件 + 随身修行」全球新品类定位，与合作伙伴共享东方智慧出海红利，拒绝低价内卷，共建高端文化智能穿戴生态。</p>
+<h3>合作咨询</h3>
+<p>咨询热线：<strong style="color:var(--gold);font-size:1.15rem">13809866930</strong>（罗先生）</p>
+<p>公司：深圳德聚宝科技有限公司 · DIGIBOY / iHAPPY 我乐</p></div>
+<div class="brand-block iridescent-card"><h2>Global Partnership</h2>
+<p>We welcome distributors, DTC partners and cultural retail channels worldwide. DIGIBOY offers brand licensing, product training, marketing assets and exclusive smart prayer bead SKUs.</p>
+<p>Contact: <strong style="color:var(--gold)">+86 13809866930</strong> (Mr. Luo)</p></div>
+<div class="partnership-cta"><a href="#/shop" class="btn btn-gold">View Collection 产品详情</a><a href="#/about" class="btn btn-outline">Our Story 品牌溯源</a></div></div>`}
+function render(){
+  nav();updateBadge();
+  const hash=location.hash||"#/";
+  const app=document.getElementById("app");
+  if(hash==="#/"||hash==="#"){
+    const feat=PRODUCTS.filter(p=>p.featured&&p.inStock);
+    const heroImg=(PRODUCTS.find(p=>p.id==="w2")||{}).image||"";
+    app.innerHTML=`<section class="hero container hero-banner-full"><div class="hero-inner"><div><p class="hero-tagline">DIGIBOY · 德聚宝科技</p><p class="hero-eyebrow">东方智慧出海 · 智慧手串/佛珠专属</p><h1 class="hero-title"><span>智承东方智慧</span><span class="hero-title-accent">静愈世间心绪</span><span class="en">Inherit Oriental Wisdom, Embrace Inner Peace</span></h1><p class="hero-desc">东方禅意智能佛珠 · 全球轻奢文化穿戴<span class="en">Eastern Zen Smart Prayer Beads | Global Premium Cultural Wearables</span></p><p class="hero-slogan">随身藏文脉 · 佩戴即修行<span class="en">Carry Ancient Culture, Practice Mindfulness Anytime</span></p><div class="hero-actions btn-row"><a href="#/shop" class="btn btn-primary">立即选购<small>Shop Now</small></a><a href="#/about" class="btn btn-outline">品牌溯源<small>Our Story</small></a><a href="#/shop" class="btn btn-outline">产品详情<small>View Collection</small></a><a href="#/partnership" class="btn btn-gold">海外代理<small>Global Partnership</small></a></div></div><div class="hero-visual"><div class="hero-ring ring-1"></div><div class="hero-ring ring-2"></div><div class="hero-ring ring-3"></div>${heroImg?`<img src="${heroImg}" alt="多宝玛瑙智慧手串" class="hero-product-img">`:'<div class="hero-beads">📿</div>'}<p class="hero-mantra">唵 · 嘛 · 呢 · 叭 · 咪 · 吽</p></div></div></section>
+    <section class="container home-brand-teaser iridescent-card"><h2 class="section-title" style="font-size:1.5rem;margin-bottom:1rem">DIGIBOY · 跨境电商品牌</h2><p>国学文化 + 智能硬件 + 随身修行 —— 全球独一无二的东方智慧智能穿戴新品类。</p><p><a href="#/about" style="color:var(--gold)">阅读完整品牌故事 Our Story →</a></p></section>
+    <section class="container pillars">${[["🌏","东方智慧出海","向全球输出正统禅意与中式生活美学"],["📿","国学+智能+修行","文化壁垒 · 拒绝低价内卷"],["✨","轻奢文化名片","每一件产品皆为国风科技出海名片"]].map(([i,t,d])=>`<div class="pillar iridescent-card"><span class="pillar-icon">${i}</span><h3>${t}</h3><p>${d}</p></div>`).join("")}</section>
+    <section class="container page"><h2 class="section-title">智慧手串系列</h2><p class="section-subtitle">三款实拍 · 炫彩玛瑙 · 智能诵经</p><div class="product-grid">${feat.map(card).join("")}</div><div class="section-cta"><a href="#/shop" class="btn btn-gold">查看全部商品 →</a></div></section>
+    <section class="container banner iridescent-card"><h2>诚邀加盟 · 共享财富</h2><p>Join DIGIBOY Global Partnership · 新客满299减50</p><a href="#/partnership" class="btn btn-primary">海外代理 Global Partnership</a></section>`;
+    return;
+  }
+  if(hash.startsWith("#/shop")){
+    const q=new URLSearchParams(hash.split("?")[1]||"");
+    const cat=q.get("cat")||"全部",sort=q.get("sort")||"default",search=(q.get("q")||"").toLowerCase();
+    let list=PRODUCTS.filter(p=>(cat==="全部"||p.category===cat)&&(!search||p.name.includes(search)||p.subtitle.includes(search)));
+    if(sort==="price-asc")list=[...list].sort((a,b)=>a.price-b.price);
+    if(sort==="price-desc")list=[...list].sort((a,b)=>b.price-a.price);
+    app.innerHTML=`<div class="container page"><h1 class="section-title">全部商品</h1><p class="section-subtitle">DIGIBOY · Eastern Zen Smart Prayer Beads</p>
+    <div class="cat-tabs">${CATS.map(c=>`<button class="cat-tab ${cat===c?'active':''}" onclick="location.hash='#/shop?cat=${c==='全部'?'':c}'">${c}</button>`).join("")}</div>
+    <div class="shop-filters"><input class="search-input" placeholder="搜索商品…" value="${search}" oninput="location.hash='#/shop?cat=${cat==='全部'?'':cat}&sort=${sort}&q='+encodeURIComponent(this.value)"><select class="sort-select" onchange="location.hash='#/shop?cat=${cat==='全部'?'':cat}&sort='+this.value+'&q=${encodeURIComponent(search)}'"><option value="default" ${sort==='default'?'selected':''}>默认排序</option><option value="price-asc" ${sort==='price-asc'?'selected':''}>价格从低到高</option><option value="price-desc" ${sort==='price-desc'?'selected':''}>价格从高到低</option></select></div>
+    <p style="color:var(--text-muted);margin-bottom:1rem;font-size:.85rem">共 ${list.length} 件商品</p>
+    <div class="product-grid">${list.length?list.map(card).join(""):'<div class="empty iridescent-card" style="grid-column:1/-1"><p>未找到相关商品</p></div>'}</div></div>`;
+    return;
+  }
+  const pm=hash.match(/^#\/product\/(.+)$/);
+  if(pm){
+    const p=getP(pm[1]);
+    if(!p){location.hash="#/shop";return}
+    app.innerHTML=`<div class="container page product-detail"><nav class="breadcrumb"><a href="#/">首页</a> / <a href="#/shop">商品</a> / ${p.name}</nav>
+    <div class="detail-grid"><div class="detail-visual iridescent-card" style="background:${p.gradient}">${visual(p,'product-img')}</div>
+    <div class="detail-info"><span style="color:var(--gold);font-size:.8rem">${p.category}</span><h1>${p.name}</h1><p style="color:var(--text-muted);margin:.5rem 0 1rem">${p.subtitle}</p>
+    <p><span class="price-main">${fmt(p.price)}</span>${p.originalPrice?` <span class="price-original">${fmt(p.originalPrice)}</span>`:''}</p>
+    <dl class="detail-meta"><div><dt>材质</dt><dd>${p.material}</dd></div>${p.beads?`<div><dt>颗数</dt><dd>${p.beads} 颗</dd></div>`:''}<div><dt>库存</dt><dd>${p.inStock?'现货':'补货中'}</dd></div></dl>
+    <p class="detail-desc">${p.description}</p><ul class="detail-features">${p.features.map(f=>`<li>✦ ${f}</li>`).join("")}</ul>
+    ${p.inStock?`<div class="detail-actions"><div class="qty-control" id="qtyBox"><button onclick="chgQty(-1)">−</button><span id="qtyVal">1</span><button onclick="chgQty(1)">+</button></div><button class="btn btn-primary" onclick="addCart('${p.id}',window._qty||1)">加入购物车</button></div>`:'<p style="color:#ff9ec4">暂时售罄</p>'}
+    <p style="margin-top:1rem"><a href="#/cart" style="color:var(--gold)">查看购物车 →</a></p></div></div></div>`;
+    window._qty=1;window.chgQty=d=>{window._qty=Math.max(1,window._qty+d);document.getElementById("qtyVal").textContent=window._qty};
+    return;
+  }
+  if(hash==="#/cart"){
+    if(!cart.length){app.innerHTML=`<div class="container page"><h1 class="section-title">购物车</h1><div class="empty iridescent-card"><p style="font-size:3rem">🪷</p><p style="color:var(--text-muted);margin:1rem 0">购物车是空的</p><a href="#/shop" class="btn btn-primary">去逛逛</a></div>`;return}
+    const items=cart.map(i=>{const p=getP(i.id);return{p,qty:i.qty}}).filter(x=>x.p);
+    const sub=items.reduce((s,i)=>s+i.p.price*i.qty,0);
+    const ship=sub>=299||!sub?0:15, disc=sub>=299?50:0, total=Math.max(0,sub+ship-disc);
+    app.innerHTML=`<div class="container page"><h1 class="section-title" style="text-align:left">购物车</h1><p class="section-subtitle" style="text-align:left">共 ${items.reduce((s,i)=>s+i.qty,0)} 件</p><div class="cart-layout"><div>${items.map(({p,qty})=>`<div class="cart-item iridescent-card"><a href="#/product/${p.id}" class="cart-item-visual" style="background:${p.gradient}">${p.image?`<img src="${p.image}" alt="">`:p.emoji}</a><div><a href="#/product/${p.id}"><h3>${p.name}</h3></a><p style="font-size:.8rem;color:var(--text-muted)">${p.subtitle}</p><p class="price-current">${fmt(p.price)}</p></div><div><div class="qty-control"><button onclick="setQty('${p.id}',${qty-1})">−</button><span>${qty}</span><button onclick="setQty('${p.id}',${qty+1})">+</button></div><button onclick="removeItem('${p.id}')" style="font-size:.75rem;color:var(--text-muted);margin-top:.5rem">移除</button></div><strong>${fmt(p.price*qty)}</strong></div>`).join("")}</div>
+    <aside class="cart-summary iridescent-card"><h2 style="font-family:var(--font-display);margin-bottom:1rem">订单摘要</h2><dl><div><dt>商品小计</dt><dd>${fmt(sub)}</dd></div><div><dt>运费</dt><dd>${ship?fmt(ship):"免运费"}</dd></div>${disc?`<div><dt>满减</dt><dd style="color:#4dffb8">-${fmt(disc)}</dd></div>`:''}</dl>${sub<299&&sub?`<p style="font-size:.8rem;color:var(--gold);margin-bottom:1rem">再购 ${fmt(299-sub)} 享包邮满减</p>`:''}<div class="cart-total"><span>合计</span><strong>${fmt(total)}</strong></div><button class="btn btn-primary" style="width:100%" onclick="alert('此为演示站，不会发起真实支付')">结算（演示）</button><p style="font-size:.75rem;color:var(--text-muted);text-align:center;margin-top:.75rem">前端演示，无真实支付</p><a href="#/shop" style="display:block;text-align:center;margin-top:1rem;color:var(--gold)">← 继续购物</a></aside></div></div>`;
+    return;
+  }
+  if(hash==="#/about"){app.innerHTML=aboutPage();return}
+  if(hash==="#/partnership"){app.innerHTML=partnershipPage();return}
+  location.hash="#/";
+}
+window.setQty=(id,q)=>{if(q<1)cart=cart.filter(i=>i.id!==id);else{const x=cart.find(i=>i.id===id);if(x)x.qty=q}saveCart();render()};
+window.removeItem=id=>{cart=cart.filter(i=>i.id!==id);saveCart();render()};
+window.addEventListener("hashchange",render);
+render();
+  </script>
+</body>
+</html>

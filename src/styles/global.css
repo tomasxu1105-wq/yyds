@@ -1,0 +1,311 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-deep: #0a0612;
+  --bg-card: rgba(20, 12, 35, 0.75);
+  --text: #f5f0ff;
+  --text-muted: #b8a8d4;
+  --gold: #e8c547;
+  --border-glow: rgba(200, 120, 255, 0.35);
+  --font-serif: "Noto Serif SC", "Songti SC", serif;
+  --font-display: "ZCOOL XiaoWei", "Noto Serif SC", serif;
+  --radius: 16px;
+  --radius-sm: 10px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-serif);
+  background: var(--bg-deep);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Aurora background */
+.aurora-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 0%, #1a0a2e 0%, #0a0612 60%);
+}
+
+.aurora-bg::before,
+.aurora-bg::after {
+  content: "";
+  position: absolute;
+  width: 150%;
+  height: 150%;
+  top: -25%;
+  left: -25%;
+  opacity: 0.5;
+  animation: aurora-drift 18s ease-in-out infinite alternate;
+}
+
+.aurora-bg::before {
+  background:
+    radial-gradient(ellipse 40% 30% at 20% 40%, rgba(255, 107, 157, 0.35), transparent),
+    radial-gradient(ellipse 35% 25% at 70% 30%, rgba(77, 159, 255, 0.3), transparent),
+    radial-gradient(ellipse 30% 35% at 50% 70%, rgba(196, 77, 255, 0.25), transparent);
+}
+
+.aurora-bg::after {
+  background:
+    radial-gradient(ellipse 35% 30% at 80% 60%, rgba(77, 255, 184, 0.2), transparent),
+    radial-gradient(ellipse 40% 25% at 30% 80%, rgba(255, 200, 87, 0.2), transparent);
+  animation-duration: 22s;
+  animation-direction: alternate-reverse;
+}
+
+@keyframes aurora-drift {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate(5%, 3%) rotate(3deg);
+  }
+}
+
+/* Floating orbs */
+.orbs {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  animation: float-orb 12s ease-in-out infinite;
+}
+
+.orb-1 {
+  width: 320px;
+  height: 320px;
+  background: linear-gradient(135deg, #ff6b9d44, #c44dff44);
+  top: 10%;
+  left: 5%;
+  animation-delay: 0s;
+}
+
+.orb-2 {
+  width: 280px;
+  height: 280px;
+  background: linear-gradient(135deg, #4d9fff44, #4dffb844);
+  top: 50%;
+  right: 0;
+  animation-delay: -4s;
+}
+
+.orb-3 {
+  width: 240px;
+  height: 240px;
+  background: linear-gradient(135deg, #ffd70033, #ff634733);
+  bottom: 15%;
+  left: 30%;
+  animation-delay: -8s;
+}
+
+@keyframes float-orb {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(20px, -30px) scale(1.08);
+  }
+}
+
+/* Iridescent border card */
+.iridescent-card {
+  position: relative;
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.iridescent-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    #ff6b9d,
+    #c44dff,
+    #4d9fff,
+    #4dffb8,
+    #ffd700,
+    #ff6b9d
+  );
+  background-size: 300% 300%;
+  animation: gradient-shift 6s ease infinite;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+@keyframes gradient-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #c44dff, #4d9fff, #4dffb8);
+  background-size: 200% 200%;
+  animation: gradient-shift 4s ease infinite;
+  color: #0a0612;
+  box-shadow: 0 4px 24px rgba(196, 77, 255, 0.4);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 6px 32px rgba(196, 77, 255, 0.55);
+  transform: translateY(-1px);
+}
+
+.btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-outline {
+  border: 1px solid var(--border-glow);
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.btn-outline:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(200, 120, 255, 0.6);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #e8c547, #d4a017);
+  color: #1a0a08;
+  box-shadow: 0 4px 20px rgba(232, 197, 71, 0.35);
+}
+
+/* Layout */
+.container {
+  width: min(1200px, 92vw);
+  margin-inline: auto;
+}
+
+.page {
+  padding: 2rem 0 4rem;
+  min-height: calc(100vh - 72px);
+}
+
+/* Section titles */
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  text-align: center;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(90deg, #ffd700, #ff6b9d, #c44dff, #4d9fff);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradient-shift 5s ease infinite;
+}
+
+.section-subtitle {
+  text-align: center;
+  color: var(--text-muted);
+  margin-bottom: 2.5rem;
+  font-size: 0.95rem;
+}
+
+/* Product grid */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Toast notification */
+.toast {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: linear-gradient(135deg, rgba(196, 77, 255, 0.95), rgba(77, 159, 255, 0.95));
+  color: #fff;
+  padding: 0.85rem 1.5rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  z-index: 1000;
+  opacity: 0;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s;
+  pointer-events: none;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.toast.visible {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}

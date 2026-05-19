@@ -1,0 +1,53 @@
+.about-page {
+  padding-top: 2rem;
+}
+
+.about-content {
+  padding: 2.5rem;
+  max-width: 800px;
+  margin-inline: auto;
+}
+
+.about-hero-text p {
+  color: var(--text-muted);
+  line-height: 1.9;
+  margin-bottom: 1.25rem;
+  font-size: 1.02rem;
+}
+
+.about-values {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin: 2.5rem 0;
+}
+
+.about-values article {
+  padding: 1.25rem;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-glow);
+}
+
+.about-values h3 {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.about-values p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.about-content .btn {
+  display: flex;
+  width: fit-content;
+  margin-inline: auto;
+}
+
+@media (max-width: 640px) {
+  .about-values {
+    grid-template-columns: 1fr;
+  }
+}
